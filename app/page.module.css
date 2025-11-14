@@ -1,0 +1,375 @@
+.main {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #0a0e27 0%, #1a1f3a 50%, #2d3561 100%);
+  position: relative;
+  overflow-x: hidden;
+  color: white;
+}
+
+.canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.moon {
+  position: fixed;
+  top: 80px;
+  right: 120px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at 30% 30%, #fff9e6 0%, #f0e68c 40%, #daa520 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 60px rgba(255, 255, 200, 0.6), 0 0 100px rgba(255, 255, 200, 0.3);
+  z-index: 0;
+}
+
+.moon::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 25%;
+  width: 15px;
+  height: 15px;
+  background: rgba(200, 180, 100, 0.3);
+  border-radius: 50%;
+}
+
+.moon::after {
+  content: '';
+  position: absolute;
+  bottom: 30%;
+  right: 20%;
+  width: 20px;
+  height: 20px;
+  background: rgba(200, 180, 100, 0.25);
+  border-radius: 50%;
+}
+
+.sleighContainer {
+  position: fixed;
+  top: 15%;
+  left: -250px;
+  z-index: 2;
+  animation: flySleigh 25s linear infinite;
+}
+
+.sleighContainer2 {
+  position: fixed;
+  top: 35%;
+  right: -250px;
+  z-index: 2;
+  animation: flySleigh2 30s linear infinite;
+  animation-delay: 5s;
+}
+
+.sleigh {
+  width: 200px;
+  height: auto;
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.sleigh2 {
+  width: 180px;
+  height: auto;
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+  transform: scaleX(-1);
+}
+
+@keyframes flySleigh {
+  0% {
+    left: -250px;
+    top: 15%;
+  }
+  50% {
+    top: 20%;
+  }
+  100% {
+    left: calc(100vw + 250px);
+    top: 15%;
+  }
+}
+
+@keyframes flySleigh2 {
+  0% {
+    right: -250px;
+    top: 35%;
+  }
+  50% {
+    top: 30%;
+  }
+  100% {
+    right: calc(100vw + 250px);
+    top: 35%;
+  }
+}
+
+.trees {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 300px;
+  z-index: 3;
+}
+
+.tree {
+  position: absolute;
+  bottom: 50px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.treeTop {
+  width: 0;
+  height: 0;
+  border-left: 40px solid transparent;
+  border-right: 40px solid transparent;
+  border-bottom: 120px solid #1a4d2e;
+  position: relative;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.treeTop::before {
+  content: '';
+  position: absolute;
+  top: 30px;
+  left: -35px;
+  width: 0;
+  height: 0;
+  border-left: 35px solid transparent;
+  border-right: 35px solid transparent;
+  border-bottom: 80px solid #2d5f3f;
+}
+
+.treeTop::after {
+  content: '';
+  position: absolute;
+  top: 60px;
+  left: -30px;
+  width: 0;
+  height: 0;
+  border-left: 30px solid transparent;
+  border-right: 30px solid transparent;
+  border-bottom: 60px solid #3a7050;
+}
+
+.treeTrunk {
+  width: 20px;
+  height: 40px;
+  background: #4a3728;
+  border-radius: 4px;
+}
+
+.content {
+  position: relative;
+  z-index: 4;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px 100px;
+  text-align: center;
+}
+
+.title {
+  font-size: 5rem;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 100, 100, 0.8), 0 0 40px rgba(255, 50, 50, 0.5);
+  margin-bottom: 20px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 20px rgba(255, 100, 100, 0.8), 0 0 40px rgba(255, 50, 50, 0.5);
+  }
+  to {
+    text-shadow: 0 0 30px rgba(255, 150, 150, 1), 0 0 60px rgba(255, 100, 100, 0.7);
+  }
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: #ffd700;
+  margin-bottom: 60px;
+  font-weight: 600;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  margin: 60px 0;
+}
+
+.feature {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 40px rgba(255, 100, 100, 0.3);
+}
+
+.emoji {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.feature h3 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  color: #ffd700;
+}
+
+.feature p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #e0e0e0;
+}
+
+.ctaSection {
+  background: linear-gradient(135deg, rgba(220, 20, 60, 0.3) 0%, rgba(139, 0, 0, 0.3) 100%);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  padding: 50px;
+  margin: 60px 0;
+  border: 3px solid rgba(255, 215, 0, 0.5);
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+}
+
+.ctaSection h2 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+.urgency {
+  font-size: 1.3rem;
+  color: #ffff00;
+  font-weight: 600;
+  margin-bottom: 30px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.ctaButton {
+  background: linear-gradient(135deg, #ff4136 0%, #dc143c 100%);
+  color: white;
+  border: none;
+  padding: 20px 50px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(255, 0, 0, 0.4);
+  transition: all 0.3s;
+  font-family: 'Mountains of Christmas', cursive;
+}
+
+.ctaButton:hover {
+  transform: scale(1.1);
+  box-shadow: 0 15px 40px rgba(255, 0, 0, 0.6);
+}
+
+.price {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  color: #ffd700;
+}
+
+.info {
+  margin: 60px 0;
+}
+
+.infoBox {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.infoBox h3 {
+  font-size: 2.5rem;
+  margin-bottom: 25px;
+  color: #ffd700;
+}
+
+.infoBox ul {
+  list-style: none;
+  text-align: left;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.infoBox li {
+  font-size: 1.2rem;
+  padding: 12px 0;
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+.footer {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  padding: 30px;
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.footer p {
+  font-size: 1.3rem;
+  color: #ffd700;
+  font-family: 'Mountains of Christmas', cursive;
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 3rem;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .ctaSection h2 {
+    font-size: 2rem;
+  }
+
+  .ctaButton {
+    padding: 15px 35px;
+    font-size: 1.2rem;
+  }
+
+  .moon {
+    width: 80px;
+    height: 80px;
+    right: 40px;
+    top: 60px;
+  }
+}
